@@ -17,6 +17,7 @@ public final class MatcherClient {
         event.enqueueWork(() -> {
             MenuScreens.register(ModMenus.MATCHER.get(), MatcherEditorScreen::new);
             MenuScreens.register(ModMenus.MULTI.get(), MultiMatcherScreen::new);
+            MenuScreens.register(ModMenus.RARITY.get(), RarityMatcherScreen::new);
         });
     }
 }

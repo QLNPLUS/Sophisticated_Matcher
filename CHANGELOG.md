@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 - 2026-10-02
+
+- Added a Rarity Matcher that filters by a sample item's native or modded runtime rarity.
+- Added the Rarity Matcher to the creative tab and a Name Tag + Amethyst Shard recipe.
+- The NBT Matcher preview accepts click, drag, or shift-click without consuming the sample item.
+- Refreshed matcher icons and moved the rarity instructions below the preview item.
+
 ## 1.3.0 - 2026-09-22
 
 - The Multi NBT Matcher stores up to nine matcher rules in its own slot GUI. Like the single matcher's preview slot, placing a matcher only reads its rule: the matcher itself is never consumed or kept.

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "sophisticated_matcher:item/multi_card"
+    "layer0": "sophisticated_matcher:item/multi_nbt_matcher"
   }
 }

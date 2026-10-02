@@ -1,8 +1,8 @@
 # Sophisticated Matcher
 
-Sophisticated Matcher adds a matcher item for Sophisticated Storage and Sophisticated Backpacks.
-It stores one selected top-level NBT entry and lets Sophisticated filter upgrades match that entry
-without matching the item ID.
+Sophisticated Matcher adds item filters for Sophisticated Storage and Sophisticated Backpacks.
+The NBT Matcher stores one selected top-level NBT entry, while the Rarity Matcher filters by an
+item's runtime rarity without matching the item ID.
 
 ## Forge 1.20.1
 
@@ -12,18 +12,18 @@ without matching the item ID.
 - Java: 17
 
 The Forge 1.20.1 branch is the primary release branch. Other loader and Minecraft branches are
-kept as separate worktrees and do not carry the 1.3.0 feature set yet.
+kept as separate worktrees and are not included in this Forge 1.4.0 release.
 
 ## Features
 
-- Right-click the matcher item to open a furnace-style GUI.
-- Put an item in the preview slot without consuming it.
-- Replace the preview item, but never extract it from the matcher.
-- Choose one top-level NBT entry from the dropdown.
-- Save the selected entry as the filter value.
-- The saved matcher no longer stores the complete preview item NBT.
+- Right-click the NBT Matcher to open its editor.
+- Put an item in the preview slot by clicking, dragging, or Shift-clicking; it is a ghost copy and is never consumed.
+- Choose one top-level NBT entry and save it as the filter value.
+- The saved matcher stores the selected entry rather than the complete preview item's NBT.
 - The saved NBT entry is shown in the item tooltip.
 - Use the saved entry in Sophisticated filter upgrades with item ID matching disabled.
+- Right-click the Rarity Matcher and place a sample item in its preview slot to select that item's native or third-party rarity.
+- Use the Rarity Matcher in a Sophisticated filter upgrade to match items with that rarity.
 
 ### Multi NBT Matcher
 
@@ -37,23 +37,29 @@ kept as separate worktrees and do not carry the 1.3.0 feature set yet.
 Only the outermost NBT compound is selectable in the Forge 1.20.1 implementation. Nested NBT
 path matching is not included yet.
 
-## Usage
+## NBT Matcher usage
 
-1. Obtain a Sophisticated Matcher item.
-2. Right-click it and place an example item in the preview slot.
-3. Select the NBT entry to match.
-4. Press the save button.
-5. Put the matcher into a Sophisticated Storage or Sophisticated Backpacks filter upgrade.
-6. Disable item ID matching and enable NBT matching for the upgrade.
+1. Obtain and right-click the NBT Matcher.
+2. Click, drag, or Shift-click an example item into the preview slot.
+3. Select the NBT entry to match and press Save.
+4. Put the matcher into a Sophisticated Storage or Sophisticated Backpacks filter upgrade.
+5. Disable item ID matching and enable NBT matching for the upgrade.
 
 The preview item is a ghost copy. It is not consumed, and it cannot be taken out of the GUI.
+
+## Rarity Matcher usage
+
+1. Obtain and right-click the Rarity Matcher.
+2. Place an example item in the preview slot to save its rarity; custom rarities supplied by other mods are supported.
+3. Put the matcher into a Sophisticated Storage or Sophisticated Backpacks filter upgrade.
 
 ## Crafting
 
 - NBT Matcher: Name Tag + Gold Ingot (shapeless)
 - Multi NBT Matcher: Name Tag + Diamond (shapeless)
+- Rarity Matcher: Name Tag + Amethyst Shard (shapeless)
 
-Both matcher items are also available in the Sophisticated Matcher creative tab.
+All three matcher items are available in the Sophisticated Matcher creative tab.
 
 ## Building
 
@@ -63,7 +69,7 @@ Use JDK 17 and run the Gradle wrapper with the build task.
 
 The release artifact is:
 
-    build/libs/sophisticated-matcher-forge-1.20.1-1.3.0.jar
+    build/libs/sophisticated-matcher-forge-1.20.1-1.4.0.jar
 
 ## CurseForge publishing
 

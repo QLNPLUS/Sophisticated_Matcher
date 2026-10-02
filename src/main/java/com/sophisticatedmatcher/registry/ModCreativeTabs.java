@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/** The mod's own creative tab, holding both matcher items. */
+/** The mod's own creative tab, holding all matcher items. */
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(
             Registries.CREATIVE_MODE_TAB, SophisticatedMatcherMod.MOD_ID);
@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.NBT_MATCHER.get());
                         output.accept(ModItems.MULTI_NBT_MATCHER.get());
+                        output.accept(ModItems.RARITY_MATCHER.get());
                     })
                     .build());
 

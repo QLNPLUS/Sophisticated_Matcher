@@ -3,6 +3,7 @@ package com.sophisticatedmatcher.registry;
 import com.sophisticatedmatcher.SophisticatedMatcherMod;
 import com.sophisticatedmatcher.menu.MatcherMenu;
 import com.sophisticatedmatcher.menu.MultiMatcherMenu;
+import com.sophisticatedmatcher.menu.RarityMatcherMenu;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.registries.DeferredRegister;
@@ -17,6 +18,8 @@ public final class ModMenus {
             () -> new MenuType<>(MatcherMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final RegistryObject<MenuType<MultiMatcherMenu>> MULTI = MENUS.register("multi",
             () -> new MenuType<>(MultiMatcherMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final RegistryObject<MenuType<RarityMatcherMenu>> RARITY = MENUS.register("rarity_matcher",
+            () -> new MenuType<>(RarityMatcherMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private ModMenus() {
     }

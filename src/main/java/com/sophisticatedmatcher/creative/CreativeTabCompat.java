@@ -18,6 +18,7 @@ public final class CreativeTabCompat {
         if (SOPHISTICATED_CORE_TAB.equals(event.getTabKey())) {
             event.accept(ModItems.NBT_MATCHER.get());
             event.accept(ModItems.MULTI_NBT_MATCHER.get());
+            event.accept(ModItems.RARITY_MATCHER.get());
         }
     }
 }

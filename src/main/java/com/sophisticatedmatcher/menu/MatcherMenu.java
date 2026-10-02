@@ -79,7 +79,7 @@ public final class MatcherMenu extends AbstractContainerMenu {
     public void clicked(int slotId, int button, ClickType clickType, Player player) {
         if (slotId == PREVIEW_SLOT) {
             ItemStack carried = getCarried();
-            if (!carried.isEmpty() && !MatcherItems.isMatcher(carried)) {
+            if (!carried.isEmpty() && slots.get(PREVIEW_SLOT).mayPlace(carried)) {
                 preview.setItem(0, carried.copyWithCount(1));
                 selectedIndex = -1;
                 broadcastChanges();
@@ -99,6 +99,12 @@ public final class MatcherMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         }
         ItemStack source = slot.getItem();
+        if (slots.get(PREVIEW_SLOT).mayPlace(source)) {
+            preview.setItem(0, source.copyWithCount(1));
+            selectedIndex = -1;
+            broadcastChanges();
+            return ItemStack.EMPTY;
+        }
         ItemStack copy = source.copy();
         if (index < PLAYER_SLOT_START + 36) {
             if (!moveItemStackTo(source, PLAYER_SLOT_START, slots.size(), true)) {
