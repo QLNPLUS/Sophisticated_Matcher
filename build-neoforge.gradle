@@ -21,6 +21,11 @@ repositories {
 }
 
 def coreJar = rootProject.file("libs/sophisticatedcore-${sophisticated_core_version}.jar")
+// Fail at configuration time: a missing jar would otherwise compile (no Core types are referenced
+// directly) and silently ship a mod that cannot load Core at runtime.
+if (!coreJar.exists()) {
+    throw new GradleException("Missing Sophisticated Core jar: ${coreJar}. Download it into libs/.")
+}
 dependencies {
     compileOnly files(coreJar)
     runtimeOnly files(coreJar)

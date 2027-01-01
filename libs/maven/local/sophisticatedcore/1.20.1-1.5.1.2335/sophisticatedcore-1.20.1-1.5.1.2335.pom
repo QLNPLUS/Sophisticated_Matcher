@@ -1,0 +1,6 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local</groupId>
+  <artifactId>sophisticatedcore</artifactId>
+  <version>1.20.1-1.5.1.2335</version>
+</project>

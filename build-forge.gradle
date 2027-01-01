@@ -16,16 +16,24 @@ base { archivesName = "sophisticated-matcher-forge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(Integer.parseInt(java_version.toString()))
 
 repositories {
+    // Local Sophisticated Core Maven layout (libs/maven); keep first so an unreachable remote cannot shadow it.
+    maven { url = uri(rootProject.file('libs/maven')) }
     mavenCentral()
-    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url = 'https://maven.minecraftforge.net' }
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
 }
 
-def coreJar = rootProject.file("libs/sophisticatedcore-${sophisticated_core_version}.jar")
+def coreMavenJar = rootProject.file(
+        "libs/maven/local/sophisticatedcore/${sophisticated_core_version}/sophisticatedcore-${sophisticated_core_version}.jar")
+if (!coreMavenJar.exists()) {
+    throw new GradleException("Missing Sophisticated Core jar: ${coreMavenJar}. Mirror it into libs/maven.")
+}
+
 dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    compileOnly files(coreJar)
-    runtimeOnly files(coreJar)
+    // Legacy Forge mod jars use SRG names; the mod* configurations remap them to official.
+    modCompileOnly "local:sophisticatedcore:${sophisticated_core_version}"
+    modRuntimeOnly "local:sophisticatedcore:${sophisticated_core_version}"
 }
 
 legacyForge {

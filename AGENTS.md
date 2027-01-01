@@ -1,40 +1,67 @@
-# Sophisticated Matcher branch rules
+# Sophisticated Matcher workspace rules
 
-## Branch matrix
+## Layout
 
-| Branch | Worktree | Loader | Minecraft | JDK | Gradle | Build plugin |
-|---|---|---|---|---:|---|---|
-| forge-1.20.1 | D:\\projects\\Sophisticated_Matcher\\forge-1.20.1 | Forge | 1.20.1 | 17 | 8.8 | ForgeGradle 6.0.54 |
-| neoforge-1.21.1 | D:\\projects\\Sophisticated_Matcher\\neoforge-1.21.1 | NeoForge | 1.21.1 | 21 | 8.8 | ModDevGradle 2.0.141 |
-| neoforge-26.1.2 | D:\\projects\\Sophisticated_Matcher\\neoforge-26.1.2 | NeoForge | 26.1.2 | 25 | 9.2.1 | ModDevGradle 2.0.146 |
+The repository is one Stonecutter workspace on a single branch (no per-loader worktrees).
+Version nodes are declared in `settings.gradle`:
 
-forge-1.20.1 is the primary worktree and the stable release branch. It owns the repository .git
-directory. The other entries are linked worktrees. Keep directory, local branch, and remote branch
-names identical.
+| Node | Minecraft | Loader | Java | Build script | Sophisticated Core |
+|---|---|---|---|---|---:|---|
+| forge-1.20.1 | 1.20.1 | Forge 47.x | 17 | `build-forge.gradle` (ModDevGradle legacyforge 2.0.150) | 1.20.1-1.5.1.2335 |
+| neoforge-1.21.1 | 1.21.1 | NeoForge 21.1.x | 21 | `build-neoforge.gradle` (ModDevGradle 2.0.150) | 1.21.1-1.5.1.2341 |
+| neoforge-1.21.11 | 1.21.11 | NeoForge 21.11.x | 21 | `build-neoforge.gradle` | 1.21.11-1.5.2.2348 |
+| neoforge-26.1.2 | 26.1.2 | NeoForge 26.1.2.x | 25 | `build-neoforge.gradle` | 26.1.2-1.5.0.2334 |
+| neoforge-26.2 | 26.2 | NeoForge 26.2.x | 25 | `build-neoforge.gradle` | 26.2-1.5.54.2577 |
 
-## Change propagation
+- Gradle 9.8 wrapper; the Gradle daemon runs on JDK 25 (`gradle/gradle-daemon-jvm.properties`).
+  Compilation toolchains: 17 for forge-1.20.1, 21 for 1.21.x, 25 for 26.x.
+- Shared Java source lives in `src/main/java` and is preprocessed by Stonecutter.
+- Per-version resources and Gradle properties live in `versions/<node>/`.
+- Sophisticated Core jars are `libs/sophisticatedcore-<mc>-<version>.jar` at the repo root.
+  NeoForge nodes use `compileOnly` + `runtimeOnly`; Forge 1.20.1 uses `modCompileOnly` +
+  `modRuntimeOnly` against the local Maven repo `libs/maven` (`local:sophisticatedcore:<version>`),
+  because legacy Forge jars are SRG-named and only the `mod*` configurations remap them to
+  official names. The `libs/maven` repository is listed first so an unreachable remote (e.g.
+  `repo.spongepowered.org` HTTP 522) cannot break resolution. When moving the 1.20.1 Core
+  version, mirror the new jar plus a minimal `.pom` into
+  `libs/maven/local/sophisticatedcore/<version>/` as well.
 
-- Develop and verify a change on one version branch before propagation.
-- Move cross-version changes with git cherry-pick -x; do not hand-rewrite them on another branch.
-- A conflict is diagnostic information and must be resolved explicitly.
-- A user report that a version works or asks to sync versions triggers propagation.
-- Classify each target as applies, does not apply because it is platform-specific, or needs API
-  adaptation, and report that conclusion.
-- A bug fixed on a secondary branch must be cherry-picked back to the primary branch first.
+## Source conventions
 
-## Known platform gaps
+Stonecutter conditional comments split four API epochs:
 
-- Forge 1.20.1 uses item NBT; newer NeoForge branches use data components where the game API
-  requires them.
-- Networking, menu registration, client GUI APIs, and loader metadata are platform-specific.
-- Do not force these differences into a shared abstraction without first isolating a stable shim.
-- The Forge 1.20.1 branch is the only branch covered by the stable 1.0.0 release workflow.
+- `forge` - only 1.20.1: item NBT stack tags, Forge APIs.
+- `<1.21.2` - only 1.21.1: `InteractionResultHolder`, list tooltips, old CompoundTag getters,
+  `ResourceLocation`, `ClickType`.
+- `<26` - only 1.21.11: `Identifier`, new item/tooltip API, `MouseButtonEvent`/`KeyEvent`,
+  `RenderPipelines` blits, `GuiGraphics` with `renderBg`/`renderLabels`, `ClickType`.
+- `else` - 26.1.2 and 26.2: `GuiGraphicsExtractor`/`extract*`, `ContainerInput`,
+  `ClientPacketDistributor`.
 
-## Releases and CI
+The divergent classes (`MatcherData`, `MultiMatcherData`, screens, mixins, ...) use whole-file
+conditional chains: the currently active branch is plain code, the other branches are wrapped in
+`/* ... */` with `//?}` markers. `stonecutter.active 'forge-1.20.1'` in `stonecutter.gradle` is the
+stored state, so keep the forge branch uncommented when editing by hand and comment the others.
 
-Use versioned tags in the form v<version>-<loader>-<minecraft-version>, for example
-v1.0.0-forge-1.20.1. Do not rename historical tags without an explicit migration plan.
+Never edit `versions/<node>/build/generated/`; the build regenerates it from `src/main/java`.
+Do not force Forge/NeoForge differences into a shared abstraction without a stable shim.
 
-The CurseForge workflow publishes only the exact Forge 1.20.1 artifact after checking
-CURSEFORGE_PROJECT_ID as a repository variable and CURSEFORGE_TOKEN as a repository secret.
-Any branch rename must be reflected in the workflow checkout ref and documentation.
+## Adding a version
+
+1. Add `version('<node>', '<mc>').buildscript('build-<loader>.gradle')` to `settings.gradle`.
+2. Add `versions/<node>/gradle.properties` (minecraft/loader versions, java version,
+   `sophisticated_core_version`, `mod_description`) and `versions/<node>/src/main/resources`.
+3. Download the matching Sophisticated Core jar into `libs/` and check its
+   `FilterLogic`/`FilterLogicBase#stackMatchesFilter` signature; extend the mixin branch if needed.
+4. Check whether the new version fits an existing condition epoch; otherwise add a branch to the
+   affected files and build that node with `./gradlew :<node>:build`.
+
+## Build and releases
+
+- Build one node with `./gradlew :<node>:build`, or everything with `./gradlew build`.
+- Artifacts: `versions/<node>/build/libs/<artifact>-<version>.jar`
+  (`sophisticated-matcher-forge-1.20.1-<v>.jar` or `sophisticated_matcher-neoforge-<mc>-<v>.jar`).
+- Tags keep the form `v<version>-<loader>-<minecraft-version>`; do not rename historical tags.
+- `.github/workflows/publish-curseforge.yml` builds `:forge-1.20.1:build` and publishes only the
+  Forge 1.20.1 artifact after checking `CURSEFORGE_PROJECT_ID` (repository variable) and
+  `CURSEFORGE_TOKEN` (repository secret).
