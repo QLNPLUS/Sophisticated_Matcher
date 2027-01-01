@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 - 2027-01-01
+
+- Added NeoForge 1.21.8 and NeoForge 26.3 builds. 1.21.8 uses the `ResourceLocation` and
+  pre-`KeyEvent` screen API, and 26.3 moved from GLFW to SDL so the layout editor reads key
+  codes from `InputConstants`.
+
 ## 1.5.0 - 2026-12-23
 
 - Cached decoded matcher rules so filter upgrades no longer re-decode the same rule for every

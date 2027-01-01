@@ -13,9 +13,11 @@ This repository is a single Stonecutter workspace with one version node per Mine
 |---|---|---|---|---|
 | forge-1.20.1 | 1.20.1 | Forge 47.x | 17 | 1.20.1-1.5.1.2335 or newer |
 | neoforge-1.21.1 | 1.21.1 | NeoForge 21.1.x | 21 | 1.21.1-1.5.1.2341 or newer |
+| neoforge-1.21.8 | 1.21.8 | NeoForge 21.8.x | 21 | 1.21.8-1.5.1.2344 or newer |
 | neoforge-1.21.11 | 1.21.11 | NeoForge 21.11.x | 21 | 1.21.11-1.5.2.2348 or newer |
 | neoforge-26.1.2 | 26.1.2 | NeoForge 26.1.2.x | 25 | 26.1.2-1.5.0.2334 or newer |
 | neoforge-26.2 | 26.2 | NeoForge 26.2.x | 25 | 26.2-1.5.54.2577 or newer |
+| neoforge-26.3 | 26.3 | NeoForge 26.3.x | 25 | 26.3-1.5.56.2576 or newer |
 
 Shared code lives in `src/main/java`; per-version branches are expressed with Stonecutter
 `//? if ...` conditions. Version-specific resources and Gradle properties live under
@@ -76,11 +78,13 @@ the per-version Java toolchains (17, 21, 25) for compilation. Build one version 
 
 Artifacts are written to each node's build folder:
 
-    versions/forge-1.20.1/build/libs/sophisticated-matcher-forge-1.20.1-1.5.0.jar
-    versions/neoforge-1.21.1/build/libs/sophisticated_matcher-neoforge-1.21.1-1.5.0.jar
-    versions/neoforge-1.21.11/build/libs/sophisticated_matcher-neoforge-1.21.11-1.5.0.jar
-    versions/neoforge-26.1.2/build/libs/sophisticated_matcher-neoforge-26.1.2-1.5.0.jar
-    versions/neoforge-26.2/build/libs/sophisticated_matcher-neoforge-26.2-1.5.0.jar
+    versions/forge-1.20.1/build/libs/sophisticated-matcher-forge-1.20.1-1.6.0.jar
+    versions/neoforge-1.21.1/build/libs/sophisticated_matcher-neoforge-1.21.1-1.6.0.jar
+    versions/neoforge-1.21.8/build/libs/sophisticated_matcher-neoforge-1.21.8-1.6.0.jar
+    versions/neoforge-1.21.11/build/libs/sophisticated_matcher-neoforge-1.21.11-1.6.0.jar
+    versions/neoforge-26.1.2/build/libs/sophisticated_matcher-neoforge-26.1.2-1.6.0.jar
+    versions/neoforge-26.2/build/libs/sophisticated_matcher-neoforge-26.2-1.6.0.jar
+    versions/neoforge-26.3/build/libs/sophisticated_matcher-neoforge-26.3-1.6.0.jar
 
 ## CurseForge publishing
 

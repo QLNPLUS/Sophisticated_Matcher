@@ -19,6 +19,8 @@ stonecutter {
         version('neoforge-1.21.11', '1.21.11').buildscript('build-neoforge.gradle')
         version('neoforge-26.1.2', '26.1.2').buildscript('build-neoforge.gradle')
         version('neoforge-26.2', '26.2').buildscript('build-neoforge.gradle')
+        version('neoforge-26.3', '26.3').buildscript('build-neoforge.gradle')
+        version('neoforge-1.21.8', '1.21.8').buildscript('build-neoforge.gradle')
         vcsVersion = 'forge-1.20.1'
     }
 }

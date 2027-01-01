@@ -17,7 +17,7 @@ public abstract class SophisticatedFilterLogicMixin {
         }
     }
 }
-//?} elif <1.21.2 {
+//?} elif <1.21.11 {
 /*package com.sophisticatedmatcher.compat;
 
 import com.sophisticatedmatcher.item.MatcherItems;

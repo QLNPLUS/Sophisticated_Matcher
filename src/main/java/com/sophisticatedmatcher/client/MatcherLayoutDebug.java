@@ -945,7 +945,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -1025,23 +1025,23 @@ public final class MatcherLayoutDebug {
     }
 
     public static boolean keyPressed(int keyCode, boolean reverseSelection, boolean fineAdjustment) {
-        if (keyCode == GLFW.GLFW_KEY_F8) {
+        if (keyCode == InputConstants.KEY_F8) {
             toggle();
             return true;
         }
         if (!isEnabled()) {
             return false;
         }
-        if (keyCode == GLFW.GLFW_KEY_TAB) {
+        if (keyCode == InputConstants.KEY_TAB) {
             selectNext(reverseSelection);
             return true;
         }
         int dx = 0;
         int dy = 0;
-        if (keyCode == GLFW.GLFW_KEY_LEFT) dx = -1;
-        if (keyCode == GLFW.GLFW_KEY_RIGHT) dx = 1;
-        if (keyCode == GLFW.GLFW_KEY_UP) dy = -1;
-        if (keyCode == GLFW.GLFW_KEY_DOWN) dy = 1;
+        if (keyCode == InputConstants.KEY_LEFT) dx = -1;
+        if (keyCode == InputConstants.KEY_RIGHT) dx = 1;
+        if (keyCode == InputConstants.KEY_UP) dy = -1;
+        if (keyCode == InputConstants.KEY_DOWN) dy = 1;
         if (dx == 0 && dy == 0) {
             return false;
         }
