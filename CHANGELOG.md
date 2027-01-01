@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0 - 2026-12-23
+
+- Cached decoded matcher rules so filter upgrades no longer re-decode the same rule for every
+  candidate item entering a container.
+- Added recipe unlock advancements so the matcher recipes appear in the vanilla recipe book
+  after a name tag is obtained, and documented the recipes on the project page.
+- Reworked the repository into one Stonecutter workspace covering Forge 1.20.1 and NeoForge
+  1.21.1, 1.21.11, 26.1.2 and 26.2.
+- The Rarity Matcher is now available on the NeoForge versions as well.
+
 ## 1.4.0 - 2026-10-02
 
 - Added a Rarity Matcher that filters by a sample item's native or modded runtime rarity.

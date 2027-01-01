@@ -1,0 +1,81 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.150'
+}
+
+// 版本常量：供源码里的条件注释（//? if forge ...）使用。
+stonecutter {
+    constants['forge'] = true
+    constants['neoforge'] = false
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = "sophisticated-matcher-forge-${minecraft_version}" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(Integer.parseInt(java_version.toString()))
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    maven { url = 'https://maven.minecraftforge.net' }
+}
+
+def coreJar = rootProject.file("libs/sophisticatedcore-${sophisticated_core_version}.jar")
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly files(coreJar)
+    runtimeOnly files(coreJar)
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+
+    runs {
+        client { client() }
+        server { server() }
+    }
+
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'sophisticated_matcher.refmap.json'
+    config 'sophisticated_matcher.mixins.json'
+}
+
+tasks.named('processResources').configure {
+    def replaceProperties = [
+            mod_id         : mod_id,
+            mod_name       : mod_name,
+            mod_license    : mod_license,
+            mod_version    : mod_version,
+            mod_authors    : mod_authors,
+            mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    filesMatching('META-INF/mods.toml') { expand replaceProperties }
+}
+
+jar {
+    archiveFileName = "sophisticated-matcher-forge-${minecraft_version}-${mod_version}.jar"
+    manifest {
+        attributes([
+                'Specification-Title'     : 'sophisticated_matcher',
+                'Specification-Vendor'    : 'QLN',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'qshop',
+                'MixinConfigs'            : 'sophisticated_matcher.mixins.json',
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = Integer.parseInt(java_version.toString())
+}

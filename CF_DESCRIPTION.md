@@ -56,6 +56,15 @@ type; on 1.20.1 the same idea uses a legacy NBT path such as `display.Name`.
 - In range mode the value field becomes Min and Max, and the bracket button cycles the bounds
   through `[]`, `(]`, `()` and `[)`.
 
+## Crafting
+
+- **NBT Matcher**: Name Tag + Gold Ingot (shapeless)
+- **Multi NBT Matcher**: Name Tag + Diamond (shapeless)
+- **Rarity Matcher**: Name Tag + Amethyst Shard (shapeless)
+
+All three recipes are shapeless. They are added to the vanilla recipe book as soon as you pick
+up a name tag, and the same items are also available in the mod's creative tab.
+
 ## Compatibility
 
 | Minecraft | Loader | Sophisticated Core |

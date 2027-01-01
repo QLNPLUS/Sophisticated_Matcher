@@ -15,7 +15,7 @@ on:
         description: CurseForge version to publish
         required: true
         type: string
-        default: 1.4.0
+        default: 1.5.0
 
 permissions:
   contents: read
@@ -33,11 +33,13 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name || inputs.ref || github.ref }}
 
-      - name: Set up Java 17
+      - name: Set up Java 17 and Gradle daemon JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: |
+            17
+            25
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -79,22 +81,23 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew
-          ./gradlew build --no-daemon -Psophisticated_core_version=1.20.1-1.5.1.2335
+          ./gradlew :forge-1.20.1:build --no-daemon
 
       - name: Verify release artifact
         shell: bash
         run: |
           set -euo pipefail
-          find build/libs -maxdepth 1 -type f -name '*.jar' -print
+          find versions/forge-1.20.1/build/libs -maxdepth 1 -type f -name '*.jar' -print
           expected="sophisticated-matcher-forge-1.20.1-$CURSEFORGE_VERSION.jar"
-          test -f "build/libs/$expected"
-          echo "CURSEFORGE_FILE=build/libs/$expected" >> "$GITHUB_ENV"
+          test -f "versions/forge-1.20.1/build/libs/$expected"
+          echo "CURSEFORGE_FILE=versions/forge-1.20.1/build/libs/$expected" >> "$GITHUB_ENV"
 
       - name: Prepare current changelog
         shell: bash
         run: |
           set -euo pipefail
           version="$CURSEFORGE_VERSION"
+          mkdir -p build
           awk -v version="$version" '
             /^##[[:space:]]+/ {
               heading = $2

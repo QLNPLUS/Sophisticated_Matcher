@@ -1,26 +1,33 @@
 # Sophisticated Matcher
 
 Sophisticated Matcher adds item filters for Sophisticated Storage and Sophisticated Backpacks.
-The NBT Matcher stores one selected top-level NBT entry, while the Rarity Matcher filters by an
-item's runtime rarity without matching the item ID.
+The NBT/component Matcher stores one selected top-level entry, the Rarity Matcher filters by an
+item's runtime rarity without matching the item ID, and the Multi NBT Matcher combines up to nine
+rules with AND, BUT, or OR.
 
-## Forge 1.20.1
+## Supported versions
 
-- Minecraft: 1.20.1
-- Loader: Forge 47.x
-- Sophisticated Core: 1.3.6.1514 or newer
-- Java: 17
+This repository is a single Stonecutter workspace with one version node per Minecraft version:
 
-The Forge 1.20.1 branch is the primary release branch. Other loader and Minecraft branches are
-kept as separate worktrees and are not included in this Forge 1.4.0 release.
+| Node | Minecraft | Loader | Java | Sophisticated Core |
+|---|---|---|---|---|
+| forge-1.20.1 | 1.20.1 | Forge 47.x | 17 | 1.20.1-1.5.1.2335 or newer |
+| neoforge-1.21.1 | 1.21.1 | NeoForge 21.1.x | 21 | 1.21.1-1.5.1.2341 or newer |
+| neoforge-1.21.11 | 1.21.11 | NeoForge 21.11.x | 21 | 1.21.11-1.5.2.2348 or newer |
+| neoforge-26.1.2 | 26.1.2 | NeoForge 26.1.2.x | 25 | 26.1.2-1.5.0.2334 or newer |
+| neoforge-26.2 | 26.2 | NeoForge 26.2.x | 25 | 26.2-1.5.54.2577 or newer |
+
+Shared code lives in `src/main/java`; per-version branches are expressed with Stonecutter
+`//? if ...` conditions. Version-specific resources and Gradle properties live under
+`versions/<node>/`.
 
 ## Features
 
 - Right-click the NBT Matcher to open its editor.
 - Put an item in the preview slot by clicking, dragging, or Shift-clicking; it is a ghost copy and is never consumed.
-- Choose one top-level NBT entry and save it as the filter value.
+- Choose one top-level NBT entry (1.20.1) or data component (NeoForge) and save it as the filter value.
 - The saved matcher stores the selected entry rather than the complete preview item's NBT.
-- The saved NBT entry is shown in the item tooltip.
+- The saved entry is shown in the item tooltip.
 - Use the saved entry in Sophisticated filter upgrades with item ID matching disabled.
 - Right-click the Rarity Matcher and place a sample item in its preview slot to select that item's native or third-party rarity.
 - Use the Rarity Matcher in a Sophisticated filter upgrade to match items with that rarity.
@@ -34,16 +41,13 @@ kept as separate worktrees and are not included in this Forge 1.4.0 release.
 - The first stored matcher's join state is ignored (it decides the starting result), so it gets no switch.
 - Results fold left to right: the first stored matcher decides the starting result, each following matcher combines through its join state (AND keeps both matches, BUT keeps the first but not the second, OR needs either).
 
-Only the outermost NBT compound is selectable in the Forge 1.20.1 implementation. Nested NBT
-path matching is not included yet.
-
 ## NBT Matcher usage
 
 1. Obtain and right-click the NBT Matcher.
 2. Click, drag, or Shift-click an example item into the preview slot.
-3. Select the NBT entry to match and press Save.
+3. Select the entry to match and press Save.
 4. Put the matcher into a Sophisticated Storage or Sophisticated Backpacks filter upgrade.
-5. Disable item ID matching and enable NBT matching for the upgrade.
+5. Disable item ID matching and enable NBT/component matching for the upgrade.
 
 The preview item is a ghost copy. It is not consumed, and it cannot be taken out of the GUI.
 
@@ -59,17 +63,24 @@ The preview item is a ghost copy. It is not consumed, and it cannot be taken out
 - Multi NBT Matcher: Name Tag + Diamond (shapeless)
 - Rarity Matcher: Name Tag + Amethyst Shard (shapeless)
 
-All three matcher items are available in the Sophisticated Matcher creative tab.
+All three recipes are shapeless and unlock in the vanilla recipe book once a name tag is
+obtained. All three matcher items are also available in the Sophisticated Matcher creative tab.
 
 ## Building
 
-Use JDK 17 and run the Gradle wrapper with the build task.
+The workspace needs JDK 25 for the Gradle daemon (see `gradle/gradle-daemon-jvm.properties`) and
+the per-version Java toolchains (17, 21, 25) for compilation. Build one version or everything:
 
+    ./gradlew :forge-1.20.1:build --no-daemon
     ./gradlew build --no-daemon
 
-The release artifact is:
+Artifacts are written to each node's build folder:
 
-    build/libs/sophisticated-matcher-forge-1.20.1-1.4.0.jar
+    versions/forge-1.20.1/build/libs/sophisticated-matcher-forge-1.20.1-1.5.0.jar
+    versions/neoforge-1.21.1/build/libs/sophisticated_matcher-neoforge-1.21.1-1.5.0.jar
+    versions/neoforge-1.21.11/build/libs/sophisticated_matcher-neoforge-1.21.11-1.5.0.jar
+    versions/neoforge-26.1.2/build/libs/sophisticated_matcher-neoforge-26.1.2-1.5.0.jar
+    versions/neoforge-26.2/build/libs/sophisticated_matcher-neoforge-26.2-1.5.0.jar
 
 ## CurseForge publishing
 

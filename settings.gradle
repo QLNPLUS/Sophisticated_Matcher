@@ -1,8 +1,24 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
+        mavenCentral()
+        maven { url = 'https://maven.kikugie.dev/releases' }
+        maven { url = 'https://maven.neoforged.net/releases' }
         maven { url = 'https://maven.minecraftforge.net' }
     }
 }
 
-rootProject.name = 'sophisticated-matcher-forge-1.20.1'
+plugins { id 'dev.kikugie.stonecutter' version '0.10.2' }
+
+rootProject.name = 'sophisticated-matcher'
+
+stonecutter {
+    create(rootProject) {
+        version('forge-1.20.1', '1.20.1').buildscript('build-forge.gradle')
+        version('neoforge-1.21.1', '1.21.1').buildscript('build-neoforge.gradle')
+        version('neoforge-1.21.11', '1.21.11').buildscript('build-neoforge.gradle')
+        version('neoforge-26.1.2', '26.1.2').buildscript('build-neoforge.gradle')
+        version('neoforge-26.2', '26.2').buildscript('build-neoforge.gradle')
+        vcsVersion = 'forge-1.20.1'
+    }
+}
